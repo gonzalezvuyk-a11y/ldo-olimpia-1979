@@ -1,0 +1,1289 @@
+/* ==========================================================================
+   LOCAL FONT IMPORTS
+   ========================================================================== */
+@font-face {
+    font-family: 'Erstoria';
+    src: url('./assets/erstoria.otf') format('opentype'),
+         url('assets/erstoria.otf') format('opentype'),
+         url('./assets/erstoria.otf'),
+         url('assets/erstoria.otf');
+    font-weight: 100 900; /* Maps all bold/light requests to this file to prevent fallback */
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'JUST Sans';
+    src: url('./assets/JUST Sans Variable.ttf') format('truetype'),
+         url('assets/JUST Sans Variable.ttf') format('truetype'),
+         url('./assets/JUST Sans Variable.ttf'),
+         url('assets/JUST Sans Variable.ttf');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES
+   ========================================================================== */
+:root {
+    --bg-dark: #120906; /* Roasted charcoal deep brown */
+    --bg-card: #20130e; /* Roasted wood block */
+    --gold-primary: #A77437; /* Warm glowing ember gold */
+    --gold-glow: rgba(167, 116, 55, 0.25);
+    --gold-gradient: linear-gradient(135deg, #F5E8C7 0%, #A77437 60%, #593c18 100%);
+    --white-primary: #F5E8C7; /* Warm cream logo color */
+    --text-muted: #a68d80; /* Muted sand / roasted ash grey */
+    --text-inactive: rgba(245, 232, 199, 0.22);
+    --border-subtle: rgba(245, 232, 199, 0.08);
+    --font-serif: 'Erstoria', Georgia, serif; /* Custom title font */
+    --font-sans: 'JUST Sans', system-ui, -apple-system, sans-serif; /* Custom body font */
+    --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-slow: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-dark);
+    color: var(--white-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    height: 100%;
+}
+
+body {
+    background-color: var(--bg-dark);
+    overflow-x: hidden;
+    min-height: 100%;
+    position: relative;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(167, 116, 55, 0.3);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-primary);
+}
+
+/* ==========================================================================
+   AMBIENT LAYER
+   ========================================================================== */
+.ambient-glow {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 80vw;
+    height: 80vw;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(167, 116, 55, 0.04) 0%, rgba(0, 0, 0, 0) 70%);
+    pointer-events: none;
+    z-index: 1;
+    transition: var(--transition-slow);
+}
+
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   LAYOUT & CONTAINER
+   ========================================================================== */
+.narrative-container {
+    scroll-snap-type: y mandatory;
+    overflow-y: auto;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    z-index: 3;
+}
+
+.narrative-container.audio-playing {
+    scroll-snap-type: none !important;
+}
+
+.narrative-container.audio-playing .chapter-section {
+    scroll-snap-align: none !important;
+}
+
+/* ==========================================================================
+   HEADER BAR
+   ========================================================================== */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 40px;
+    z-index: 10;
+    background: linear-gradient(to bottom, rgba(11, 11, 11, 0.9) 0%, rgba(11, 11, 11, 0) 100%);
+    pointer-events: none;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.brand-logo-container {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+}
+
+.brand-logo-img {
+    height: 28px;
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+    transition: var(--transition-smooth);
+}
+
+.brand-logo-img:hover {
+    transform: scale(1.03);
+}
+
+.museum-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    border-left: 1px solid rgba(245, 232, 199, 0.15);
+    padding-left: 16px;
+}
+
+/* ==========================================================================
+   AUDIO NARRATION BAR (GLASSMORPHISM)
+   ========================================================================== */
+.audio-narration-bar {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    width: calc(100% - 60px);
+    max-width: 600px;
+    background: rgba(20, 20, 20, 0.75);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 50px;
+    padding: 12px 24px;
+    z-index: 100;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(245, 232, 199, 0.1);
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s;
+    opacity: 0;
+}
+
+.audio-narration-bar.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: var(--white-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: var(--transition-smooth);
+    position: relative;
+    background: rgba(245, 232, 199, 0.03);
+}
+
+.control-btn:hover {
+    background: rgba(245, 232, 199, 0.1);
+    color: var(--gold-primary);
+    transform: scale(1.05);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+.control-btn .icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    transition: var(--transition-smooth);
+}
+
+.control-btn .icon.hidden {
+    display: none;
+}
+
+.progress-container {
+    flex-grow: 1;
+    height: 4px;
+    background: rgba(245, 232, 199, 0.1);
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: height 0.3s;
+}
+
+.progress-container:hover {
+    height: 6px;
+}
+
+.progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: var(--gold-gradient);
+    border-radius: 2px;
+    transition: width 0.1s linear;
+}
+
+.time-display {
+    font-size: 0.75rem;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    color: var(--text-muted);
+    min-width: 40px;
+    text-align: right;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   SCROLL INDICATOR
+   ========================================================================== */
+.scroll-indicator {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+    transition: opacity 0.5s var(--transition-smooth);
+}
+
+.indicator-text {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.indicator-mouse {
+    width: 20px;
+    height: 32px;
+    border: 1.5px solid rgba(245, 232, 199, 0.3);
+    border-radius: 10px;
+    position: relative;
+}
+
+.indicator-mouse .wheel {
+    width: 3px;
+    height: 6px;
+    background: var(--gold-primary);
+    border-radius: 1.5px;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scrollWheel 2s infinite;
+}
+
+@keyframes scrollWheel {
+    0% { opacity: 0; top: 6px; }
+    30% { opacity: 1; }
+    80% { opacity: 0; top: 16px; }
+    100% { opacity: 0; top: 16px; }
+}
+
+/* ==========================================================================
+   CHAPTER SECTIONS & TRANSITIONS
+   ========================================================================== */
+.chapter-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    overflow: hidden;
+    padding: 80px 40px;
+}
+
+/* Section Backgrounds */
+.section-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    transform: scale(1.1) translateY(12px); /* Scale up and shift slightly for parallax entrance */
+    transition: transform 8s cubic-bezier(0.25, 1, 0.5, 1), filter 2.5s ease;
+    filter: brightness(0.35) blur(4px); /* Slightly blur background when inactive to draw focus away */
+}
+
+.chapter-section.active-chapter .section-bg {
+    transform: scale(1.02) translateY(0);
+    filter: brightness(0.48) blur(0);
+}
+
+.desaturate {
+    filter: brightness(0.3) grayscale(100%) blur(4px);
+}
+
+.chapter-section.active-chapter .desaturate {
+    filter: brightness(0.4) grayscale(25%) blur(0);
+}
+
+/* Staggered Content entrance animations for smooth flow */
+.chapter-section .chap-num,
+.chapter-section .chap-title,
+.chapter-section .narrative-sentence,
+.chapter-section .score-display,
+.chapter-section .plaque-card,
+.chapter-section .footer-buttons,
+.chapter-section .pre-title,
+.chapter-section .main-title,
+.chapter-section .subtitle,
+.chapter-section .action-buttons,
+.chapter-section .outro-sentence,
+.chapter-section .trophy-showcase-container {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(5px);
+    transition: opacity 1.2s cubic-bezier(0.215, 0.61, 0.355, 1), 
+                transform 1.0s cubic-bezier(0.215, 0.61, 0.355, 1), 
+                filter 1.0s cubic-bezier(0.215, 0.61, 0.355, 1);
+    will-change: opacity, transform, filter;
+}
+
+/* Hero Section Stagger delays */
+.chapter-section.active-chapter .pre-title {
+    opacity: 0.8;
+    transform: translateY(0);
+    filter: blur(0);
+    transition-delay: 0.1s;
+}
+
+.chapter-section.active-chapter .main-title {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition-delay: 0.25s;
+}
+
+.chapter-section.active-chapter .subtitle {
+    opacity: 0.85;
+    transform: translateY(0);
+    filter: blur(0);
+    transition-delay: 0.4s;
+}
+
+.chapter-section.active-chapter .action-buttons {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition-delay: 0.55s;
+}
+
+/* Chapter Section Stagger delays */
+.chapter-section.active-chapter .chap-num {
+    opacity: 0.8;
+    transform: translateY(0);
+    filter: blur(0);
+    transition-delay: 0.15s;
+}
+
+.chapter-section.active-chapter .chap-title {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition-delay: 0.3s;
+}
+
+.chapter-section.active-chapter .narrative-sentence {
+    opacity: 0.22; /* Keep inactive sentences softly visible but highly muted */
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* Sentence specific enter delays */
+.chapter-section.active-chapter .narrative-sentence:nth-child(1) { transition-delay: 0.45s; }
+.chapter-section.active-chapter .narrative-sentence:nth-child(2) { transition-delay: 0.55s; }
+.chapter-section.active-chapter .narrative-sentence:nth-child(3) { transition-delay: 0.65s; }
+
+/* Active highlights grow and glow */
+.chapter-section.active-chapter .narrative-sentence.active {
+    opacity: 1;
+    color: var(--white-primary);
+    transform: scale(1.025);
+    text-shadow: 0 0 12px rgba(245, 232, 199, 0.22);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1), color 0.5s ease, text-shadow 0.5s;
+}
+
+.chapter-section.active-chapter .narrative-sentence.highlighted-gold.active {
+    color: var(--gold-primary);
+    font-weight: 700;
+    transform: scale(1.03);
+    text-shadow: 0 0 15px var(--gold-glow);
+}
+
+.chapter-section.active-chapter .score-display {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition-delay: 0.5s;
+}
+
+/* Outro Section Staggers */
+.chapter-section.active-chapter .outro-sentence {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition-delay: 0.2s;
+}
+
+.chapter-section.active-chapter .plaque-card {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition-delay: 0.4s;
+}
+
+.chapter-section.active-chapter .trophy-showcase-container {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition-delay: 0.55s;
+}
+
+.chapter-section.active-chapter .footer-buttons {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition-delay: 0.7s;
+}
+
+/* Section Content */
+.section-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+/* Left / Right / Center Layout Alignments */
+.text-left .section-content {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.text-right .section-content {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.text-center .section-content {
+    align-items: center;
+    text-align: center;
+}
+
+/* Typography styles */
+.chap-num {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--gold-primary);
+    margin-bottom: 12px;
+    display: block;
+    opacity: 0.8;
+}
+
+.chap-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    line-height: 1.1;
+    color: var(--white-primary);
+}
+
+/* Narrative Text Block & Highlight Engine */
+.narrative-text {
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.narrative-sentence {
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    line-height: 1.6;
+    font-weight: 300;
+    color: var(--text-inactive);
+    transition: var(--transition-smooth);
+    position: relative;
+    cursor: pointer;
+}
+
+.narrative-sentence:hover {
+    color: rgba(245, 232, 199, 0.7);
+}
+
+/* ACTIVE HIGHLIGHT STATE */
+.narrative-sentence.active {
+    color: var(--white-primary);
+    font-weight: 400;
+    text-shadow: 0 0 15px rgba(245, 232, 199, 0.1);
+}
+
+.narrative-sentence.highlighted-gold.active {
+    color: var(--gold-primary);
+    font-weight: 700;
+    text-shadow: 0 0 20px var(--gold-glow);
+}
+
+/* ==========================================================================
+   SPECIFIC SECTION STYLING
+   ========================================================================== */
+
+/* Hero Section */
+.hero-section {
+    text-align: center;
+}
+
+.hero-section .section-content {
+    align-items: center;
+}
+
+.pre-title {
+    font-size: 0.8rem;
+    letter-spacing: 6px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+.main-title {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 10vw, 7.5rem);
+    font-weight: 900;
+    letter-spacing: 12px;
+    margin-bottom: 12px;
+    line-height: 1;
+    color: var(--white-primary);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+}
+
+.hero-section .subtitle {
+    font-family: var(--font-serif);
+    font-size: clamp(1rem, 2.8vw, 1.5rem);
+    font-weight: 300;
+    letter-spacing: 4px;
+    color: var(--white-primary);
+    opacity: 0.85;
+    margin-bottom: 48px;
+}
+
+/* Buttons */
+.primary-btn {
+    background: var(--gold-gradient);
+    color: #000000;
+    border: none;
+    padding: 18px 36px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 30px rgba(167, 116, 55, 0.25);
+    transition: var(--transition-smooth);
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(167, 116, 55, 0.4);
+    filter: brightness(1.05);
+}
+
+.primary-btn:active {
+    transform: translateY(-1px);
+}
+
+.btn-icon {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.secondary-btn {
+    background: none;
+    border: 1px solid rgba(245, 232, 199, 0.2);
+    color: var(--white-primary);
+    padding: 14px 28px;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition-smooth);
+}
+
+.secondary-btn:hover {
+    border-color: var(--gold-primary);
+    color: var(--gold-primary);
+    background: rgba(167, 116, 55, 0.05);
+    transform: translateY(-2px);
+}
+
+/* Score Neon Display */
+.score-display {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 40px;
+    background: rgba(0, 0, 0, 0.65);
+    border: 1.5px solid var(--border-subtle);
+    padding: 20px 48px;
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    transition: var(--transition-smooth);
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.score-display.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.score-display.hidden {
+    display: none;
+}
+
+.team {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.team span {
+    font-size: 3.2rem;
+    font-weight: 900;
+    font-family: var(--font-sans);
+    color: var(--gold-primary);
+    text-shadow: 0 0 15px var(--gold-glow);
+}
+
+.vs {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Outro & Plaque styles */
+.outro-section {
+    flex-direction: column;
+    text-align: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+}
+
+.outro-section .section-content {
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    margin-bottom: auto;
+    height: auto;
+}
+
+.museum-logo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 24px;
+}
+
+.outro-logo-img {
+    height: 52px;
+    width: auto;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+.logo-sub {
+    font-size: 0.75rem;
+    letter-spacing: 5px;
+    color: var(--gold-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.outro-sentence {
+    font-size: 1.45rem;
+    font-weight: 300;
+    color: var(--white-primary);
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+}
+
+.plaque-card {
+    background: rgba(20, 20, 20, 0.6);
+    border: 1px solid var(--border-subtle);
+    padding: 30px 40px;
+    border-radius: 16px;
+    max-width: 500px;
+    backdrop-filter: blur(8px);
+    margin-bottom: 40px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.plaque-card h3 {
+    font-family: var(--font-serif);
+    color: var(--gold-primary);
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.plaque-card p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.footer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.museum-footer {
+    margin-top: auto;
+    font-size: 0.7rem;
+    color: rgba(245, 232, 199, 0.2);
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   DYNAMIC CSS TRANSITION CLASSES
+   ========================================================================== */
+
+/* Ambient states */
+.stadium-lights-active {
+    box-shadow: inset 0 0 100px rgba(245, 232, 199, 0.1);
+}
+
+.tension-active {
+    filter: contrast(1.15) brightness(0.5);
+}
+
+.gold-glow-active {
+    box-shadow: inset 0 0 120px rgba(167, 116, 55, 0.12);
+}
+
+/* Text reveal animation classes */
+.title-reveal {
+    animation: textShine 3s infinite alternate;
+}
+
+@keyframes textShine {
+    0% { text-shadow: 0 0 10px rgba(245, 232, 199, 0.1); }
+    100% { text-shadow: 0 0 25px var(--gold-glow), 0 0 5px var(--gold-primary); }
+}
+
+/* Score number pop animation */
+@keyframes scorePop {
+    0% {
+        transform: scale(1);
+        color: var(--gold-primary);
+        text-shadow: 0 0 15px var(--gold-glow);
+    }
+    30% {
+        transform: scale(1.4);
+        color: #ffffff;
+        text-shadow: 0 0 25px #ffffff, 0 0 10px var(--gold-primary);
+    }
+    100% {
+        transform: scale(1);
+        color: var(--gold-primary);
+        text-shadow: 0 0 15px var(--gold-glow);
+    }
+}
+
+.score-pop {
+    animation: scorePop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MOBILE FOCUS)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .main-header {
+        padding: 16px 20px;
+    }
+    
+    .museum-label {
+        display: none;
+    }
+    
+    .audio-narration-bar {
+        bottom: 20px;
+        width: calc(100% - 32px);
+        padding: 10px 16px;
+    }
+    
+    .control-btn {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .control-btn .icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .chapter-section {
+        padding: 80px 24px;
+    }
+    
+    .narrative-text {
+        gap: 16px;
+    }
+
+    .narrative-sentence {
+        font-size: 1.15rem;
+    }
+
+    .logo-ldo {
+        font-size: 1.8rem;
+    }
+    
+    .score-display {
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px 32px;
+    }
+    
+    .team {
+        font-size: 1.2rem;
+    }
+    
+    .team span {
+        font-size: 2.2rem;
+    }
+}
+
+/* ==========================================================================
+   GRID LAYOUT & PHOTO COLLAGE STYLES
+   ========================================================================== */
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+}
+
+.text-right .grid-layout {
+    grid-template-columns: 1.1fr 1fr;
+}
+
+.text-right .grid-layout .text-column {
+    grid-column: 2;
+}
+
+.text-right .grid-layout .media-column {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.text-column {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.media-column {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    /* Staggered entrance animations for the photo column */
+    opacity: 0;
+    transform: translateX(40px) scale(0.95);
+    filter: blur(5px);
+    transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                filter 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform, filter;
+}
+
+.text-right.chapter-section .media-column {
+    transform: translateX(-40px) scale(0.95);
+}
+
+/* Active animations trigger entrance slide */
+.chapter-section.active-chapter .media-column {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0);
+    transition-delay: 0.5s;
+}
+
+.photo-collage {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    height: auto;
+}
+
+.photo-card {
+    position: relative;
+    background: #F5E8C7; /* Warm cream background */
+    padding: 12px 12px 28px 12px; /* Classic polaroid print border style */
+    border-radius: 4px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(245, 232, 199, 0.2);
+    max-width: 320px; /* Increased size */
+    width: 100%;
+    transition: var(--transition-smooth);
+    transform: rotate(0deg) translateY(0);
+}
+
+.photo-card.stack-top {
+    margin-left: -60px; /* Overlap effect */
+    z-index: 5;
+}
+
+/* Make single photo chapters significantly larger */
+.photo-collage:has(> :only-child) .photo-card {
+    max-width: 480px; /* Big premium single frames */
+}
+
+.photo-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 2px;
+    filter: sepia(25%) contrast(1.08) brightness(0.92); /* Sepia museum filter */
+}
+
+/* Hover scales up cleanly without rotation conflicts */
+.photo-card:hover {
+    transform: scale(1.05) translateY(-8px);
+    z-index: 20;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.8);
+}
+
+/* Photo angles - very subtle flat independent rotation to look like layed-out prints, no overlap */
+.angle-left {
+    transform: rotate(-1.5deg) translateY(5px);
+}
+
+.angle-right {
+    transform: rotate(1.5deg) translateY(-5px);
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT FOR MEDIA COLUMNS
+   ========================================================================== */
+@media (max-width: 768px) {
+    .grid-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        text-align: left;
+    }
+    
+    .text-right .grid-layout {
+        flex-direction: column;
+    }
+    
+    .text-right .grid-layout .text-column,
+    .text-right .grid-layout .media-column {
+        grid-column: auto;
+        grid-row: auto;
+    }
+    
+    .photo-collage {
+        flex-direction: row;
+        gap: 12px;
+        width: 100%;
+    }
+    
+    .photo-card {
+        max-width: 150px;
+        padding: 8px 8px 18px 8px;
+    }
+
+    .photo-card.stack-top {
+        margin-left: 0;
+    }
+
+    .photo-collage:has(> :only-child) .photo-card {
+        max-width: 260px;
+    }
+    
+    .angle-left {
+        transform: rotate(-1deg);
+    }
+    
+    .angle-right {
+        transform: rotate(1deg);
+    }
+}
+
+/* ==========================================================================
+   TROPHY SHOWCASE SLIDER (MARQUEE)
+   ========================================================================== */
+.trophy-showcase-container {
+    width: 100%;
+    max-width: 100vw;
+    margin: 24px auto 36px auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.trophy-slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    /* Premium vignette/fade effect on left and right edges */
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    padding: 15px 0;
+}
+
+.trophy-track {
+    display: flex;
+    width: max-content;
+    animation: scrollTrophies 26s linear infinite;
+}
+
+/* Pause animation on hover for close inspection */
+.trophy-slider:hover .trophy-track {
+    animation-play-state: paused;
+}
+
+.trophy-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 110px;
+    height: 140px;
+    position: relative;
+    margin: 0 35px;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    cursor: pointer;
+}
+
+.trophy-item img {
+    max-height: 110px;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65)) sepia(12%) contrast(1.05);
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.trophy-glow {
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    transform: translate(-50%, 0);
+    width: 60px;
+    height: 40px;
+    background: radial-gradient(ellipse, rgba(167, 116, 55, 0.35) 0%, rgba(167, 116, 55, 0) 70%);
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0.5;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease, filter 0.4s ease;
+}
+
+/* Hover effects */
+.trophy-item:hover {
+    transform: scale(1.15) translateY(-8px);
+}
+
+.trophy-item:hover img {
+    filter: drop-shadow(0 15px 25px rgba(167, 116, 55, 0.55)) sepia(0%) contrast(1.1);
+}
+
+.trophy-item:hover .trophy-glow {
+    opacity: 1;
+    transform: translate(-50%, -5px) scale(1.4);
+    filter: blur(2px);
+}
+
+/* Golden glass showcase shelf */
+.showcase-shelf {
+    height: 3px;
+    width: 100%;
+    max-width: 1100px;
+    background: linear-gradient(90deg, 
+        rgba(167, 116, 55, 0) 0%, 
+        rgba(167, 116, 55, 0.8) 15%, 
+        #F5E8C7 50%, 
+        rgba(167, 116, 55, 0.8) 85%, 
+        rgba(167, 116, 55, 0) 100%
+    );
+    box-shadow: 0 4px 15px rgba(167, 116, 55, 0.45);
+    position: relative;
+    margin-top: 5px;
+    z-index: 2;
+    border-radius: 50%;
+}
+
+@keyframes scrollTrophies {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* ==========================================================================
+   MOBILE TROPHY OVERRIDES & OUTRO MARGIN ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 768px) {
+    .trophy-showcase-container {
+        margin: 15px auto 20px auto;
+    }
+    
+    .trophy-item {
+        width: 75px;
+        height: 100px;
+        margin: 0 20px;
+    }
+    
+    .trophy-item img {
+        max-height: 75px;
+    }
+    
+    .trophy-glow {
+        width: 45px;
+        height: 30px;
+    }
+    
+    .showcase-shelf {
+        max-width: 90%;
+        height: 2px;
+    }
+    
+    /* Outro Section optimization to fit trophies on mobile height */
+    .outro-section {
+        padding-top: 60px;
+        padding-bottom: 10px;
+    }
+    
+    .outro-section .museum-logo {
+        margin-bottom: 12px;
+    }
+    
+    .outro-section .outro-logo-img {
+        height: 36px;
+        margin-bottom: 6px;
+    }
+    
+    .outro-sentence {
+        font-size: 1.15rem;
+        margin-bottom: 16px;
+    }
+    
+    .plaque-card {
+        padding: 16px 20px;
+        margin-bottom: 16px;
+    }
+    
+    .plaque-card h3 {
+        font-size: 1.0rem;
+        margin-bottom: 6px;
+    }
+    
+    .plaque-card p {
+        font-size: 0.8rem;
+    }
+    
+    .footer-buttons {
+        margin-bottom: 10px;
+    }
+}

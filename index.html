@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Primera de Olimpia 1979 - Museo Lo de Osvaldo</title>
+    <meta name="description" content="La historia interactiva de la primera Copa Libertadores del Club Olimpia en 1979. Vive la hazaña que cambió la historia del fútbol paraguayo en el Museo de Lo de Osvaldo.">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Background Ambient Overlay -->
+    <div class="ambient-glow" id="ambientGlow"></div>
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Navigation / Header Bar -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="brand-logo-container">
+                <img src="assets/SVG/ldo-svg.svg" alt="Lo de Osvaldo" class="brand-logo-img">
+            </div>
+            <span class="museum-label">MUSEO DE LEYENDAS</span>
+        </div>
+    </header>
+
+    <!-- Custom Premium Audio Narration Bar -->
+    <div class="audio-narration-bar" id="audioBar">
+        <div class="audio-controls">
+            <button class="control-btn" id="playBtn" aria-label="Reproducir narración">
+                <!-- Play Icon -->
+                <svg viewBox="0 0 24 24" class="icon" id="playIcon">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                <!-- Pause Icon (hidden by default) -->
+                <svg viewBox="0 0 24 24" class="icon hidden" id="pauseIcon">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                </svg>
+            </button>
+            <button class="control-btn" id="muteBtn" aria-label="Silenciar música de fondo">
+                <!-- Speaker Icon -->
+                <svg viewBox="0 0 24 24" class="icon" id="unmuteIcon">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+                <!-- Mute Icon (hidden by default) -->
+                <svg viewBox="0 0 24 24" class="icon hidden" id="muteIcon">
+                    <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                </svg>
+            </button>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <span class="time-display" id="timeDisplay">00:00</span>
+        </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator">
+        <span class="indicator-text">Desliza para explorar</span>
+        <div class="indicator-mouse">
+            <div class="wheel"></div>
+        </div>
+    </div>
+
+    <main class="narrative-container">
+        <!-- HERO / COVER SECTION -->
+        <section class="chapter-section hero-section active-chapter" id="chap-hero">
+            <div class="section-bg" style="background-image: linear-gradient(rgba(11, 11, 11, 0.8), rgba(11, 11, 11, 0.9)), url('assets/hero_cover.png');"></div>
+            <div class="section-content">
+                <span class="pre-title animate-text">HISTORIA DE UNA LEYENDA</span>
+                <h1 class="main-title animate-text">La Primera</h1>
+                <p class="subtitle animate-text">Copa Libertadores de Olimpia 1979</p>
+                <div class="action-buttons">
+                    <button class="primary-btn" id="startBtn">
+                        <svg viewBox="0 0 24 24" class="btn-icon">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+                        </svg>
+                        Iniciar Experiencia Audiovisual
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 1: EL DESAFÍO -->
+        <section class="chapter-section text-left" id="chap-1">
+            <div class="section-bg desaturate" style="background-image: linear-gradient(rgba(11, 11, 11, 0.85), rgba(11, 11, 11, 0.85)), url('assets/vintage_stadium.png');"></div>
+            <div class="section-content grid-layout">
+                <div class="text-column">
+                    <span class="chap-num">CAPÍTULO I</span>
+                    <h2 class="chap-title">El Sueño de América</h2>
+                    <div class="narrative-text">
+                        <p class="narrative-sentence" data-sentence-index="0" id="s0">
+                            Hay momentos que cambian la historia de un país y en 1979 Paraguay vivió uno de ellos.
+                        </p>
+                        <p class="narrative-sentence" data-sentence-index="1" id="s1">
+                            El Club Olimpia ya era grande, el decano dominaba el fútbol local, pero le faltaba algo... le faltaba conquistar América.
+                        </p>
+                    </div>
+                </div>
+                <div class="media-column">
+                    <div class="photo-collage">
+                        <div class="photo-card angle-left">
+                            <img src="assets/Fotos/cap1-1.jpg" alt="Olimpia histórico">
+                        </div>
+                        <div class="photo-card angle-right stack-top">
+                            <img src="assets/Fotos/cap1-2.jpeg" alt="Olimpia 1979">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 2: EL ESTRATEGA -->
+        <section class="chapter-section text-right" id="chap-2">
+            <div class="section-bg" style="background-image: linear-gradient(rgba(11, 11, 11, 0.85), rgba(11, 11, 11, 0.85)), url('assets/cubilla.png');"></div>
+            <div class="section-content grid-layout">
+                <div class="text-column">
+                    <span class="chap-num">CAPÍTULO II</span>
+                    <h2 class="chap-title">La Mentalidad Cubilla</h2>
+                    <div class="narrative-text">
+                        <p class="narrative-sentence" data-sentence-index="2" id="s2">
+                            Entonces apareció un nombre clave: Luis Cubilla. Un técnico con una idea clara: orden, carácter y mentalidad ganadora.
+                        </p>
+                        <p class="narrative-sentence" data-sentence-index="3" id="s3">
+                            No era un equipo vistoso, era un equipo que sabía competir.
+                        </p>
+                    </div>
+                </div>
+                <div class="media-column">
+                    <div class="photo-collage">
+                        <div class="photo-card">
+                            <img src="assets/Fotos/cap2-1.jpeg" alt="Luis Cubilla">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 3: EL CAMINO -->
+        <section class="chapter-section text-left" id="chap-3">
+            <div class="section-bg desaturate" style="background-image: linear-gradient(rgba(11, 11, 11, 0.9), rgba(11, 11, 11, 0.9)), url('assets/retro_boots.png');"></div>
+            <div class="section-content grid-layout">
+                <div class="text-column">
+                    <span class="chap-num">CAPÍTULO III</span>
+                    <h2 class="chap-title">El Camino de la Garra</h2>
+                    <div class="narrative-text">
+                        <p class="narrative-sentence" data-sentence-index="4" id="s4">
+                            Olimpia avanzó paso a paso, superó rivales duros y llegó a la gran final.
+                        </p>
+                        <p class="narrative-sentence" data-sentence-index="5" id="s5">
+                            Del otro lado esperaba el gigante: Boca Juniors, el bicampeón vigente de América.
+                        </p>
+                    </div>
+                </div>
+                <div class="media-column">
+                    <div class="photo-collage">
+                        <div class="photo-card angle-left">
+                            <img src="assets/Fotos/cap3-1.jpeg" alt="Partido Copa Libertadores">
+                        </div>
+                        <div class="photo-card angle-right stack-top">
+                            <img src="assets/Fotos/cap3-2.jpg" alt="Hinchada de Olimpia">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 4: LA BATALLA DE ASUNCIÓN -->
+        <section class="chapter-section text-left" id="chap-4">
+            <div class="section-bg stadium-lights" style="background-image: linear-gradient(rgba(11, 11, 11, 0.75), rgba(11, 11, 11, 0.85)), url('assets/stadium.png');"></div>
+            <div class="section-content grid-layout">
+                <div class="text-column">
+                    <span class="chap-num">CAPÍTULO IV</span>
+                    <h2 class="chap-title">La Caldera del Chaco</h2>
+                    <div class="narrative-text">
+                        <p class="narrative-sentence" data-sentence-index="6" id="s6">
+                            Primer partido: Asunción. El Defensores del Chaco explotando de emoción...
+                        </p>
+                        <p class="narrative-sentence highlighted-gold" data-sentence-index="7" id="s7">
+                            Y Olimpia responde: ¡2 a 0! Autoridad, carácter, historia en construcción.
+                        </p>
+                    </div>
+                </div>
+                <div class="media-column">
+                    <div class="score-display animate-pulse" id="score-1979">
+                        <div class="team">OLIMPIA<span id="score-olimpia">0</span></div>
+                        <div class="vs">vs</div>
+                        <div class="team">BOCA<span id="score-boca">0</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 5: LA RESISTENCIA DE LA BOMBONERA -->
+        <section class="chapter-section text-right" id="chap-5">
+            <div class="section-bg tension-bg" style="background-image: linear-gradient(rgba(11, 11, 11, 0.85), rgba(11, 11, 11, 0.85)), url('assets/tension_match.png');"></div>
+            <div class="section-content grid-layout">
+                <div class="text-column">
+                    <span class="chap-num">CAPÍTULO V</span>
+                    <h2 class="chap-title">La Resistencia en Buenos Aires</h2>
+                    <div class="narrative-text">
+                        <p class="narrative-sentence" data-sentence-index="8" id="s8">
+                            Pero faltaba lo más difícil: Buenos Aires. La Bombonera. Presión social inmensa.
+                        </p>
+                        <p class="narrative-sentence" data-sentence-index="9" id="s9">
+                            90 minutos de lucha sin tregua, de resistencia heroica... y el marcador no se mueve.
+                        </p>
+                    </div>
+                </div>
+                <div class="media-column">
+                    <div class="photo-collage">
+                        <div class="photo-card angle-left">
+                            <img src="assets/Fotos/cap5-1.jpg" alt="Final Bombonera">
+                        </div>
+                        <div class="photo-card angle-right stack-top">
+                            <img src="assets/Fotos/cap5-2.jpeg" alt="Olimpia resistiendo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 6: LA CONSAGRACIÓN -->
+        <section class="chapter-section text-left" id="chap-6">
+            <div class="section-bg golden-glow-bg" style="background-image: linear-gradient(rgba(11, 11, 11, 0.7), rgba(11, 11, 11, 0.85)), url('assets/trophy.png');"></div>
+            <div class="section-content grid-layout">
+                <div class="text-column">
+                    <span class="chap-num">CAPÍTULO VI</span>
+                    <h2 class="chap-title">La Gloria Eterna</h2>
+                    <div class="narrative-text">
+                        <p class="narrative-sentence title-reveal" data-sentence-index="10" id="s10">
+                            ¡Olimpia Campeón de América por primera vez!
+                        </p>
+                        <p class="narrative-sentence" data-sentence-index="11" id="s11">
+                            Olimpia levantaba la Copa Libertadores 1979. El primer club paraguayo en lograr la hazaña máxima.
+                        </p>
+                    </div>
+                </div>
+                <div class="media-column">
+                    <div class="photo-collage">
+                        <div class="photo-card angle-right">
+                            <img src="assets/Fotos/cap6.jpeg" alt="Olimpia Campeón 1979">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 7: LA LEYENDA -->
+        <section class="chapter-section text-left" id="chap-7">
+            <div class="section-bg" style="background-image: linear-gradient(rgba(11, 11, 11, 0.85), rgba(11, 11, 11, 0.9)), url('assets/retro_medals.png');"></div>
+            <div class="section-content grid-layout">
+                <div class="text-column">
+                    <span class="chap-num">EPÍLOGO</span>
+                    <h2 class="chap-title">De Grande a Leyenda</h2>
+                    <div class="narrative-text">
+                        <p class="narrative-sentence" data-sentence-index="12" id="s12">
+                            Esto no fue solo un título. Fue el momento exacto en el que un gran equipo se convirtió en leyenda.
+                        </p>
+                        <p class="narrative-sentence" data-sentence-index="13" id="s13">
+                            Fue el día en el que Olimpia dejó de ser grande en Paraguay, para ser eterno en el mundo entero.
+                        </p>
+                    </div>
+                </div>
+                <div class="media-column">
+                    <div class="photo-collage">
+                        <div class="photo-card angle-left">
+                            <img src="assets/Fotos/cap3-1.jpeg" alt="Olimpia de Leyenda">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUTRO / LO DE OSVALDO -->
+        <section class="chapter-section outro-section" id="chap-outro">
+            <div class="section-bg overlay-dark" style="background-image: linear-gradient(rgba(11, 11, 11, 0.9), rgba(11, 11, 11, 0.95)), url('assets/museum_showcase.png');"></div>
+            <div class="section-content">
+                <div class="museum-logo">
+                    <img src="assets/SVG/ldo-svg.svg" alt="Lo de Osvaldo" class="outro-logo-img">
+                    <span class="logo-sub">DONDE VIVE EL FÚTBOL</span>
+                </div>
+                <p class="outro-sentence animate-text" id="s14">
+                    En Lo de Osvaldo, vivimos la historia del fútbol.
+                </p>
+                <div class="plaque-card animate-text">
+                    <h3>Visita la Vitrina Histórica</h3>
+                    <p>Contempla la réplica oficial de la Copa Libertadores de 1979 y el banderín original firmado por los campeones en nuestro salón temático.</p>
+                </div>
+
+                <!-- Vitrina de Trofeos Slider -->
+                <div class="trophy-showcase-container animate-text">
+                    <div class="trophy-slider">
+                        <div class="trophy-track">
+                            <!-- Set 1 -->
+                            <div class="trophy-item">
+                                <div class="trophy-glow"></div>
+                                <img src="assets/trofeos/Capa 4.png" alt="Copa Libertadores">
+                            </div>
+                            <div class="trophy-item">
+                                <div class="trophy-glow"></div>
+                                <img src="assets/trofeos/Capa 5.png" alt="Copa Intercontinental">
+                            </div>
+                            <div class="trophy-item">
+                                <div class="trophy-glow"></div>
+                                <img src="assets/trofeos/Capa 6.png" alt="Copa Interamericana">
+                            </div>
+                            <div class="trophy-item">
+                                <div class="trophy-glow"></div>
+                                <img src="assets/trofeos/Capa 7.png" alt="Recopa Sudamericana">
+                            </div>
+                            <div class="trophy-item">
+                                <div class="trophy-glow"></div>
+                                <img src="assets/trofeos/Capa 8.png" alt="Supercopa Sudamericana">
+                            </div>
+                            <div class="trophy-item">
+                                <div class="trophy-glow"></div>
+                                <img src="assets/trofeos/Capa 9.png" alt="Trofeo Nacional / Copa República">
+                            </div>
+                            <!-- Set 2 (Duplicado para loop infinito) -->
+                            <div class="trophy-item">
+                                <div class="trophy-glow"></div>
+                                <img src="assets/trofeos/Capa 4.png" alt="Copa Libertadores">
+                            </div>
+                            <div class="trophy-item">
+                                <div class="trophy-glow"></div>
+                                <img src="assets/trofeos/Capa 5.png" alt="Copa Intercontinental">
+                            </div>
+                            <div class="trophy-item">
+                                <div class="trophy-glow"></div>
+                                <img src="assets/trofeos/Capa 6.png" alt="Copa Interamericana">
+                            </div>
+                            <div class="trophy-item">
+                                <div class="trophy-glow"></div>
+                                <img src="assets/trofeos/Capa 7.png" alt="Recopa Sudamericana">
+                            </div>
+                            <div class="trophy-item">
+                                <div class="trophy-glow"></div>
+                                <img src="assets/trofeos/Capa 8.png" alt="Supercopa Sudamericana">
+                            </div>
+                            <div class="trophy-item">
+                                <div class="trophy-glow"></div>
+                                <img src="assets/trofeos/Capa 9.png" alt="Trofeo Nacional / Copa República">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="showcase-shelf"></div>
+                </div>
+
+                <div class="footer-buttons">
+                    <button class="secondary-btn" id="restartBtn">
+                        <svg viewBox="0 0 24 24" class="btn-icon">
+                            <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+                        </svg>
+                        Revivir la Historia
+                    </button>
+                </div>
+            </div>
+            <footer class="museum-footer">
+                <p>&copy; 2026 Lo de Osvaldo Restaurante Temático & Museo. Asunción, Paraguay.</p>
+            </footer>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="index.js"></script>
+</body>
+</html>
